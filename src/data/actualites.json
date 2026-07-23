@@ -1,0 +1,92 @@
+[
+  {
+    "id": "actu-1",
+    "titre_fr": "Rapport consolidé CASEC 2018-2021",
+    "titre_en": "CASEC Consolidated Report 2018-2021",
+    "description_fr": "Quatre années d'action pour les Objectifs de Développement Durable au Bénin et en Afrique : bilan détaillé des initiatives phares (Forum YSD, Youth Talks, E-Learning Center, Glocal Empowerment Program), des projets communautaires menés dans plus de 7 pays, des partenariats stratégiques noués avec les institutions onusiennes, gouvernementales et la société civile, ainsi que les perspectives 2022-2025.",
+    "description_en": "Four years of action on the Sustainable Development Goals across Benin and Africa: a detailed review of flagship initiatives (YSD Forum, Youth Talks, E-Learning Center, Glocal Empowerment Program), community projects deployed in 7+ countries, strategic partnerships with UN bodies, governments and civil society, and the 2022-2025 outlook.",
+    "image": "",
+    "date": "2021-12-15",
+    "lien": "https://bit.ly/CasecReport2021"
+  },
+  {
+    "id": "actu-2",
+    "titre_fr": "Open Days — CASEC E-Learning & Training Center",
+    "titre_en": "Open Days — CASEC E-Learning & Training Center",
+    "description_fr": "Inauguration et Journées Portes Ouvertes du nouveau Centre E-Learning à Cotonou (Agla Les Pylônes). Présentation des parcours certifiants en leadership, entrepreneuriat, communication digitale et compétences ODD, accompagnement à l'employabilité et démonstration des outils numériques d'apprentissage hybride mis à disposition des jeunes africains.",
+    "description_en": "Inauguration and Open Days at the new E-Learning Center in Cotonou (Agla Les Pylônes). Showcase of certified tracks in leadership, entrepreneurship, digital communication and SDG-related skills, employability coaching and demonstration of the hybrid learning tools offered to African youth.",
+    "image": "",
+    "date": "2021-09-10",
+    "lien": ""
+  },
+  {
+    "id": "actu-3",
+    "titre_fr": "Glocal Empowerment Program 2020",
+    "titre_en": "Glocal Empowerment Program 2020",
+    "description_fr": "Lancement du programme international d'empowerment qui connecte de jeunes leaders africains à des mentors et pairs du monde entier. Modules de formation en ligne, sessions de coaching, projets communautaires et certificats internationaux pour renforcer l'engagement local et la coopération globale autour des ODD.",
+    "description_en": "Launch of the international empowerment program connecting African youth leaders to mentors and peers worldwide. Online training modules, coaching sessions, community projects and international certificates to strengthen local engagement and global cooperation around the SDGs.",
+    "image": "",
+    "date": "2020-11-05",
+    "lien": ""
+  },
+  {
+    "id": "actu-4",
+    "titre_fr": "Campagne #StopCovid19 — 7 gestes barrières",
+    "titre_en": "#StopCovid19 campaign — 7 barrier gestures",
+    "description_fr": "Mobilisation digitale panafricaine au plus fort de la pandémie : série de 7 capsules vidéo, visuels multilingues et relais communautaires pour sensibiliser les jeunes et les familles aux gestes barrières, à l'hygiène et à la solidarité de proximité dans les quartiers du Bénin et au-delà.",
+    "description_en": "Pan-African digital mobilization at the height of the pandemic: a 7-episode video series, multilingual visuals and community relays raising awareness among youth and families on barrier gestures, hygiene and neighborhood solidarity across Benin and beyond.",
+    "image": "",
+    "date": "2020-04-15",
+    "lien": ""
+  },
+  {
+    "id": "actu-5",
+    "titre_fr": "Forum Jeunesse et Développement Durable 2019 (JEDD)",
+    "titre_en": "Youth and Sustainable Development Forum 2019 (JEDD)",
+    "description_fr": "Plus de 250 jeunes venus de 15 pays africains réunis à Cotonou pendant 2 jours : 6 sessions plénières, 20 panélistes (gouvernement, ONU, secteur privé, société civile), Youth Talks, ateliers d'innovation sociale et nuit du networking. Une déclaration finale portée à l'attention des décideurs nationaux et internationaux.",
+    "description_en": "Over 250 youth from 15 African countries gathered in Cotonou for 2 days: 6 plenary sessions, 20 panelists (government, UN, private sector, civil society), Youth Talks, social innovation workshops and a networking night. A final declaration was delivered to national and international decision-makers.",
+    "image": "",
+    "date": "2019-11-20",
+    "lien": ""
+  },
+  {
+    "id": "actu-6",
+    "titre_fr": "Global Youth Employment Forum — Abuja",
+    "titre_en": "Global Youth Employment Forum — Abuja",
+    "description_fr": "L'équipe CASEC représente la jeunesse béninoise au Forum mondial de l'OIT sur l'emploi des jeunes, organisé à Abuja (Nigéria). Plaidoyer pour des politiques actives d'employabilité, partage d'expériences avec les délégations africaines et signature de coopérations bilatérales pour l'insertion professionnelle.",
+    "description_en": "The CASEC team represents Beninese youth at the ILO Global Youth Employment Forum, hosted in Abuja (Nigeria). Advocacy for active employability policies, exchanges with African delegations and bilateral cooperation agreements signed to advance youth professional inclusion.",
+    "image": "",
+    "date": "2019-05-14",
+    "lien": ""
+  },
+  {
+    "id": "actu-7",
+    "titre_fr": "Forum sur l'Action pour le Développement durable",
+    "titre_en": "Forum on Action for Sustainable Development",
+    "description_fr": "Première édition du forum panafricain initié par CASEC | ACSAC, réunissant le gouvernement du Bénin, les agences onusiennes, les universités, la société civile et plus de 200 jeunes leaders. Panels ODD, hommage des Sages, ateliers de co-construction et lancement officiel des Youth Talks comme plateforme continentale.",
+    "description_en": "First edition of the pan-African forum initiated by CASEC | ACSAC, gathering the Government of Benin, UN agencies, universities, civil society and 200+ youth leaders. SDG panels, tribute from the Elders, co-creation workshops and the official launch of Youth Talks as a continental platform.",
+    "image": "",
+    "date": "2018-11-10",
+    "lien": ""
+  },
+  {
+    "id": "actu-8",
+    "titre_fr": "Mandela Day Challenge — 100 ans",
+    "titre_en": "Mandela Day Challenge — 100 years",
+    "description_fr": "Célébration du centenaire de Nelson Mandela à travers un challenge communautaire mené dans plusieurs quartiers de Cotonou : actions de salubrité, distribution de kits scolaires aux enfants vulnérables, ateliers sur la paix, le pardon et la justice sociale, et concours vidéo des jeunes ambassadeurs CASEC.",
+    "description_en": "Celebrating Nelson Mandela's centenary through a community challenge across several Cotonou neighborhoods: sanitation actions, school kits distributed to vulnerable children, workshops on peace, forgiveness and social justice, and a video contest run by CASEC youth ambassadors.",
+    "image": "",
+    "date": "2018-07-18",
+    "lien": ""
+  },
+  {
+    "id": "actu-9",
+    "titre_fr": "Journée internationale des droits des femmes",
+    "titre_en": "International Women's Day",
+    "description_fr": "Hommage aux femmes, piliers des communautés africaines : table ronde sur le leadership féminin, témoignages de jeunes femmes engagées des Représentations CASEC, plaidoyer pour l'accélération de la parité de genre dans l'éducation, l'entrepreneuriat et la gouvernance locale.",
+    "description_en": "Tribute to women, pillars of African communities: roundtable on female leadership, testimonies from engaged young women of CASEC Representations, advocacy to accelerate gender parity in education, entrepreneurship and local governance.",
+    "image": "",
+    "date": "2018-03-08",
+    "lien": ""
+  }
+]

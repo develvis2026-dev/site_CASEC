@@ -1,0 +1,76 @@
+[
+  {
+    "category_key": "un",
+    "icon": "globe",
+    "title_fr": "Système des Nations Unies",
+    "title_en": "United Nations system",
+    "partners": [
+      { "name_fr": "UNICEF Bénin", "name_en": "UNICEF Benin" },
+      { "name_fr": "PNUD Bénin", "name_en": "UNDP Benin" },
+      { "name_fr": "UN SDG Action Campaign", "name_en": "UN SDG Action Campaign" },
+      { "name_fr": "Agenda 2030", "name_en": "Agenda 2030" }
+    ]
+  },
+  {
+    "category_key": "civil_society",
+    "icon": "heart",
+    "title_fr": "Société civile internationale",
+    "title_en": "International civil society",
+    "partners": [
+      { "name_fr": "CIVICUS — Champion SPEAK! 2019", "name_en": "CIVICUS — SPEAK! Campaign Champion 2019" },
+      { "name_fr": "GCAP — Global Call to Action Against Poverty", "name_en": "GCAP — Global Call to Action Against Poverty" },
+      { "name_fr": "Social Watch Bénin", "name_en": "Social Watch Benin" },
+      { "name_fr": "Maison de la Société Civile", "name_en": "House of Civil Society" }
+    ]
+  },
+  {
+    "category_key": "public_institutions",
+    "icon": "landmark",
+    "title_fr": "Institutions publiques",
+    "title_en": "Public institutions",
+    "partners": [
+      { "name_fr": "Gouvernement du Bénin", "name_en": "Government of Benin" },
+      { "name_fr": "Direction Générale de Coordination des ODD", "name_en": "General Directorate for SDG Coordination" },
+      { "name_fr": "Ministère du Plan et du Développement", "name_en": "Ministry of Planning and Development" },
+      { "name_fr": "Agence Nationale pour l'Emploi", "name_en": "National Employment Agency" }
+    ]
+  },
+  {
+    "category_key": "universities",
+    "icon": "graduation-cap",
+    "title_fr": "Universités & think tanks",
+    "title_en": "Universities & think tanks",
+    "partners": [
+      { "name_fr": "Université d'Abomey-Calavi (UAC)", "name_en": "University of Abomey-Calavi (UAC)" },
+      { "name_fr": "Réseau des ONG sur les ODD (RODD)", "name_en": "Network of NGOs on the SDGs (RODD)" },
+      { "name_fr": "ROJALNU Bénin", "name_en": "ROJALNU Benin" },
+      { "name_fr": "ALDEN", "name_en": "ALDEN" }
+    ]
+  },
+  {
+    "category_key": "corporate",
+    "icon": "building",
+    "title_fr": "Partenaires entreprises",
+    "title_en": "Corporate partners",
+    "partners": [
+      { "name_fr": "MTN Bénin", "name_en": "MTN Benin" },
+      { "name_fr": "Bank of Africa — BMCE", "name_en": "Bank of Africa — BMCE" },
+      { "name_fr": "PECB", "name_en": "PECB" },
+      { "name_fr": "Plurielle Bénin", "name_en": "Plurielle Benin" },
+      { "name_fr": "Mayel Cleaning & Care Services", "name_en": "Mayel Cleaning & Care Services" },
+      { "name_fr": "Canva for Nonprofits", "name_en": "Canva for Nonprofits" }
+    ]
+  },
+  {
+    "category_key": "media",
+    "icon": "radio",
+    "title_fr": "Médias partenaires",
+    "title_en": "Media partners",
+    "partners": [
+      { "name_fr": "ORTB — Office de Radio et Télévision du Bénin", "name_en": "ORTB — Benin Radio and Television Office" },
+      { "name_fr": "Plurielle Bénin", "name_en": "Plurielle Benin" },
+      { "name_fr": "Bénin Web TV", "name_en": "Benin Web TV" },
+      { "name_fr": "Réseaux sociaux @casec.acsac", "name_en": "Social media @casec.acsac" }
+    ]
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "activite-1997",
+    "titre_fr": "Création du CASEC | ACSAC",
+    "titre_en": "CASEC | ACSAC founded",
+    "description_fr": "Fondé le 15 février 1997 à Cotonou comme cadre panafricain de réflexion et d'action communautaire.",
+    "description_en": "Established 15 February 1997 in Cotonou as a pan-African platform for community action.",
+    "date": "1997-02-15",
+    "lieu": "Cotonou, Bénin",
+    "impact_chiffre": "",
+    "images": []
+  },
+  {
+    "id": "activite-2017",
+    "titre_fr": "CASEC Youth Unit",
+    "titre_en": "CASEC Youth Unit",
+    "description_fr": "Création du pôle jeunesse, moteur de l'innovation sociale et du développement durable.",
+    "description_en": "Launch of the youth hub, an engine of social innovation and sustainable development.",
+    "date": "2017-01-01",
+    "lieu": "Cotonou, Bénin",
+    "impact_chiffre": "",
+    "images": []
+  },
+  {
+    "id": "activite-2018",
+    "titre_fr": "Jeune Étudiant, Cœur du Développement Durable",
+    "titre_en": "Young Student, Heart of Sustainable Development",
+    "description_fr": "Lancement du programme phare reliant universités, ODD et engagement citoyen.",
+    "description_en": "Flagship program connecting universities, the SDGs and civic engagement.",
+    "date": "2018-01-01",
+    "lieu": "Cotonou, Bénin",
+    "impact_chiffre": "",
+    "images": []
+  },
+  {
+    "id": "activite-2019",
+    "titre_fr": "Forum YSD & Champion CIVICUS SPEAK!",
+    "titre_en": "YSD Forum & CIVICUS SPEAK! Champion",
+    "description_fr": "250 participants, 20 panélistes au Forum YSD Cotonou. Prix Champion de la campagne CIVICUS SPEAK!.",
+    "description_en": "250 participants and 20 panelists at the YSD Forum Cotonou. Awarded CIVICUS SPEAK! Campaign Champion.",
+    "date": "2019-01-01",
+    "lieu": "Cotonou, Bénin",
+    "impact_chiffre": "250 participants",
+    "images": []
+  },
+  {
+    "id": "activite-2020",
+    "titre_fr": "E-Learning & Training Center",
+    "titre_en": "E-Learning & Training Center",
+    "description_fr": "14 formations, +150 apprenants, 7 pays touchés en présentiel et en ligne.",
+    "description_en": "14 trainings, 150+ learners, 7 countries reached on-site and online.",
+    "date": "2020-01-01",
+    "lieu": "Cotonou, Bénin",
+    "impact_chiffre": "150+ apprenants",
+    "images": []
+  },
+  {
+    "id": "activite-2021",
+    "titre_fr": "Asuka Toys × UNICEF",
+    "titre_en": "Asuka Toys × UNICEF",
+    "description_fr": "Projet de réponse COVID-19 financé par l'UNICEF, distribution de jouets éducatifs.",
+    "description_en": "COVID-19 response funded by UNICEF, distributing educational toys to vulnerable children.",
+    "date": "2021-01-01",
+    "lieu": "Cotonou, Bénin",
+    "impact_chiffre": "",
+    "images": []
+  },
+  {
+    "id": "activite-2024",
+    "titre_fr": "Représentants Jeunes CASEC",
+    "titre_en": "CASEC Youth Representatives",
+    "description_fr": "Réseau d'ambassadeurs jeunes déployé dans plusieurs pays africains.",
+    "description_en": "Network of young ambassadors deployed across several African countries.",
+    "date": "2024-01-01",
+    "lieu": "Afrique",
+    "impact_chiffre": "",
+    "images": []
+  }
+]

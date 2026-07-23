@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tanstack-start-app",
+  "compatibility_date": "2025-09-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "dist/server/server.js",
+
+  // Sert dist/client (JS, CSS, images) en statique avant de retomber sur le Worker pour le
+  // SSR. Sans ce bloc, wrangler dev/deploy ne sait pas où trouver les assets buildés — le
+  // HTML se charge mais sans styles ni JS d'hydratation.
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+  },
+
+  // Contenu CMS (Supabase), médias (Cloudinary) et e-mail de contact (Resend) ne sont pas des
+  // bindings Cloudflare : ce sont des secrets applicatifs classiques. Cloudflare Workers ne lit
+  // pas de fichier .env — les clés passent par `.dev.vars` en local (gitignored, jamais
+  // commité) et par `wrangler secret put <NOM>` (ou l'onglet "Variables and Secrets" du
+  // dashboard Cloudflare) en production. Clés attendues, lues via cloudflare:workers :
+  //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (⚠️ pas la clé "anon" — voir Settings > API)
+  //   CLOUDINARY_URL (format cloudinary://<api_key>:<api_secret>@<cloud_name>, tel qu'affiché
+  //   par le dashboard Cloudinary)
+  //   RESEND_API_KEY
+}

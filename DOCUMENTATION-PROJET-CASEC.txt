@@ -1,0 +1,285 @@
+===============================================================================
+CASEC | ACSAC — DOCUMENTATION COMPLETE DU PROJET
+===============================================================================
+Site web + espace admin pour le CASEC | ACSAC, ONG panafricaine basee au Benin.
+Document redige a l'issue du chantier de migration "Option B" (KV + R2 complet).
+
+
+-------------------------------------------------------------------------------
+1. STACK TECHNIQUE
+-------------------------------------------------------------------------------
+
+- TanStack Start (React 19) — routing base sur les fichiers (src/routes/**)
+- Vite 7 — build client + serveur
+- Cloudflare Workers — hebergement, execution serveur
+- Cloudflare KV — stockage de tout le contenu editable (texte, listes)
+- Cloudflare R2 — stockage des fichiers uploades (images, PDF) depuis l'admin
+- Tailwind CSS v4 — design system par tokens OKLCH (couleurs clair/sombre)
+- Framer Motion — animations d'apparition au scroll
+- Zod — validation de toutes les donnees entrantes (formulaires + API internes)
+- Aucune base de donnees classique. Aucune lib d'authentification externe.
+
+Scripts principaux (package.json) :
+- npm run dev      -> build puis wrangler dev (seul moyen de tester les vrais
+                       bindings KV/R2/email en local)
+- npm run dev:vite  -> vite dev seul, rapide, mais sans acces aux bindings Cloudflare
+- npm run build     -> build de production
+- npm run deploy    -> build puis wrangler deploy
+
+
+-------------------------------------------------------------------------------
+2. SITE PUBLIC — CE QUI MARCHE PAGE PAR PAGE
+-------------------------------------------------------------------------------
+
+Toutes les pages sont bilingues FR/EN (bascule via un selecteur de langue,
+125 cles de traduction, couverture 100% identique entre les deux langues).
+Chaque page a ses propres balises meta (title, description, og:*, canonical).
+
+--- Accueil ( / ) ---
+- Hero plein ecran avec image et appel a l'action
+- Bloc statistiques (jeunes mobilises, pays, programmes, annees) — pilote
+  depuis l'admin (onglet Statistiques)
+- Section "A propos" courte avec lien vers /about
+- Section "Programmes" — 9 cartes thematiques (leadership, education,
+  employabilite, ODD, communaute, paix, digital, innovation, humanitaire).
+  Contenu texte fixe (traductions), pas encore relie a l'admin.
+- Section "Nos Activites" (NOUVEAU, ajoute en fin de chantier) — cartes
+  affichant les activites publiees depuis l'admin (titre, description,
+  image), en plus de la frise chronologique existante
+- Frise chronologique ("Temps forts") — pilotee depuis l'admin (module
+  Activites), triee par date, un point par annee
+- Galerie photo "En action" — pilotee depuis l'admin (module Galerie,
+  categorie "accueil"), disposition en mosaique conservee
+- Bloc CTA (devenir partenaire / faire un don)
+- Bloc newsletter — formulaire present visuellement MAIS NON FONCTIONNEL
+  (aucun envoi reel branche derriere, a faire si le besoin existe)
+
+--- Impact ( /impact ) ---
+- Statistiques cles (mêmes chiffres que l'accueil + 3 chiffres complementaires)
+- "Voix de la jeunesse africaine" — temoignages texte pilotes depuis l'admin
+  (module Temoignages, filtres sur type = "texte")
+- "Temps forts du CASEC | ACSAC" — actualites pilotees depuis l'admin
+  (module Actualites), remplace l'ancien fichier src/lib/news.ts (supprime)
+
+--- Media ( /media ) ---
+- Liens vers les reseaux sociaux (Facebook, LinkedIn, YouTube, Instagram, X)
+- "Documents a telecharger" — rapports pilotes depuis l'admin (module
+  Rapports), affiche titre/description/date/taille + bouton telecharger
+- "Galerie photo" — pilotee depuis l'admin (module Galerie, categorie
+  "galerie"), 23 images
+- "Youth Talks" — temoignages video pilotes depuis l'admin (module
+  Temoignages, filtres sur type = "video"), miniatures YouTube automatiques
+- "Forums & evenements" / "Campagnes & initiatives" — liste de videos
+  YouTube encore en dur dans le code (non migrees vers l'admin, hors
+  perimetre du chantier)
+
+--- Autres pages ---
+- /about — mission, vision, valeurs, historique
+- /programs — presentation detaillee des 9 programmes
+- /partners — liste des partenaires (pilotee depuis l'admin, onglet
+  Partenaires)
+- /get-involved — comment s'impliquer / faire un don
+- /contact — formulaire de contact fonctionnel (envoi par e-mail via
+  Cloudflare Email Routing + sauvegarde de secours dans KV)
+
+--- SEO / technique ---
+- /sitemap.xml genere dynamiquement a partir de la liste des routes
+- /robots.txt bloque l'indexation de /admin
+- Balises Schema.org (organisation) sur le layout racine
+- Toutes les images ont un attribut alt ; lazy loading partout sauf le hero
+  et les logos (normal, ils sont visibles immediatement)
+
+
+-------------------------------------------------------------------------------
+3. ESPACE ADMIN — CE QUI MARCHE
+-------------------------------------------------------------------------------
+
+Une seule URL : /admin (pas de /admin/login separe). Page bloquee aux
+robots (noindex + robots.txt). Jamais liee depuis le menu du site public.
+
+--- Connexion ---
+- Formulaire mot de passe unique (pas de compte multi-utilisateur)
+- Le mot de passe est verifie cote serveur, jamais expose au client
+- Anti brute-force : 5 tentatives max par IP sur 5 minutes (compteur KV
+  avec expiration automatique)
+- Chaque connexion reussie est journalisee (date + IP) dans KV
+- Le "jeton" de session est stocke dans le sessionStorage du navigateur
+  (efface a la fermeture de l'onglet) ; "Deconnexion" l'efface manuellement
+- IMPORTANT : ce jeton ne "expire" jamais cote serveur (voir section 6)
+
+--- Mise en page (une fois connecte) ---
+- Barre du haut : logo, bascule mode clair/sombre, bouton deconnexion
+- Menu lateral (desktop) / tiroir mobile : navigation entre les sections
+- Panneau "Tribune" (desktop) / tiroir mobile : apercu des 3 derniers
+  elements ajoutes, actions rapides, compteurs cles, lien d'aide
+- Un seul bouton "Publier les modifications" en bas de chaque section de
+  contenu : republie TOUS les modules en un seul appel (voir section 4)
+
+--- Tableau de bord ---
+- 4 cartes chiffrees (jeunes mobilises, activites publiees, temoignages,
+  rapports)
+- Bloc "Dernieres activites" (3 plus recentes, triees par date)
+- Tableau "5 dernieres actions" toutes categories confondues
+
+--- Statistiques --- edition des 4 chiffres cles affiches sur le site public
+
+--- Partenaires --- edition par groupes/categories, ajout/suppression de
+  partenaires individuels dans chaque groupe
+
+--- Activites --- interface dediee (tableau + fenetre modale), gestion
+  complete : creation, edition, suppression, upload d'images
+
+--- Temoignages --- editeur generique avec selecteur "Texte / Video",
+  champs bilingues (role, texte), photo ou lien video selon le type
+
+--- Actualites --- editeur generique, champs bilingues (titre, description),
+  image, date, lien externe optionnel
+
+--- Programmes --- editeur generique (titre, description, icone). Module
+  vide pour l'instant (aucun contenu publie), pret a l'usage. S'appelait
+  "Domaines" avant le renommage complet (cle KV incluse) effectue ce
+  chantier.
+
+--- Rapports --- editeur generique, champs bilingues, chemin du fichier
+  PDF (texte libre, pas encore d'upload direct R2 pour ce module — les
+  fichiers restent dans public/documents/ pour l'instant)
+
+--- Galeries --- editeur generique, champs bilingues, chemin d'image,
+  selecteur de categorie (Accueil / Galerie page Media)
+
+--- Mediatheque --- (NOUVEAU) reflet reel du contenu du bucket R2 :
+  - zone d'upload (glisser/deposer ou clic), detection automatique
+    image/PDF, limites 10 Mo (image) / 20 Mo (PDF)
+  - liste des fichiers presents : nom lisible, taille, date d'upload,
+    lien de telechargement/apercu direct
+  - bouton supprimer avec confirmation — supprime reellement le fichier
+    du bucket R2 (pas juste de l'affichage), teste et verifie
+
+
+-------------------------------------------------------------------------------
+4. LOGIQUE MISE EN PLACE (comment ca marche derriere)
+-------------------------------------------------------------------------------
+
+--- Modele de donnees ---
+Chaque module de contenu (Activites, Temoignages, Actualites, Programmes,
+Rapports, Galerie) suit exactement le meme schema :
+  - une cle KV dediee (ex. "temoignages")
+  - un schema de validation Zod bilingue (titre_fr/titre_en, etc.)
+  - un fichier JSON de secours dans src/data/ (utilise uniquement si la
+    cle KV est vide — permet au site de ne jamais s'afficher vide avant
+    la premiere publication depuis l'admin)
+  - une fonction de lecture individuelle (ex. getTemoignages())
+  - inclus dans getAllContent() (une seule requete groupee pour charger
+    tout l'admin d'un coup) et dans saveAllContent() (un seul bouton
+    "Publier" qui reecrit les 6 modules en une fois)
+
+--- Securite des ecritures ---
+Chaque fonction qui ECRIT quelque chose (saveSiteData, saveAllContent,
+uploadFile, deleteMedia) verifie le jeton d'authentification cote
+SERVEUR avant d'agir, pas seulement cote interface. Un visiteur qui
+bidouillerait le JavaScript du navigateur ne peut pas contourner ca.
+Les fonctions de LECTURE (getAllContent, getTemoignages, etc.) ne sont
+pas protegees : c'est voulu, elles ne renvoient que du contenu deja
+public sur le site.
+
+--- Fichiers uploades (images, PDF) ---
+- L'upload passe par le serveur Worker (pas d'envoi direct navigateur
+  vers R2) : verification du type MIME et de la taille avant stockage
+- Les fichiers sont ensuite servis via une URL /media/<cle>, interceptee
+  directement dans le point d'entree du Worker (src/server.ts) — pas de
+  domaine R2 public a configurer separement
+- Le module Mediatheque liste le contenu reel du bucket via
+  R2_BUCKET.list() et permet de le supprimer via R2_BUCKET.delete()
+
+--- Gestion des erreurs ---
+Toutes les lectures KV sont protegees par un essai/secours : si KV est
+indisponible ou la cle corrompue, le site retombe sur le contenu de
+secours (JSON) plutot que de planter. Toutes les ecritures renvoient un
+message d'erreur clair a l'interface admin si KV ou R2 ne repondent pas
+(configuration manquante, etc.) plutot que de faire planter l'app.
+
+--- Pourquoi le contenu bilingue est en 2 champs separes (titre_fr/titre_en)
+et pas en un seul --- : plusieurs sections du site public existaient deja
+en francais ET anglais avant la migration. Un champ unique aurait fait
+perdre la traduction anglaise. Ce choix a ete applique de facon identique
+partout pour rester coherent.
+
+
+-------------------------------------------------------------------------------
+5. SECURITE — CE QUI A ETE VERIFIE
+-------------------------------------------------------------------------------
+
+- Aucun secret (mot de passe, cle) ecrit en dur dans le code source
+- Le mot de passe admin n'est jamais renvoye au client, ni en clair ni
+  dans les reponses serveur
+- Aucune injection XSS possible : pas d'utilisation de
+  dangerouslySetInnerHTML nulle part dans le code
+- Toutes les entrees des formulaires (admin + contact) sont validees par
+  des schemas Zod stricts avant tout traitement
+- Upload limite en taille (10 Mo images, 20 Mo PDF) et en type de fichier
+  (JPEG/PNG/WEBP/GIF pour les images, PDF uniquement pour les documents)
+- Protection anti brute-force sur la connexion admin (5 essais / 5 min)
+- Protection CSRF activee sur tous les appels serveur internes
+- Page admin non indexable (robots.txt + balise meta noindex)
+
+
+-------------------------------------------------------------------------------
+6. LIMITES CONNUES ET A FAIRE AVANT MISE EN LIGNE
+-------------------------------------------------------------------------------
+
+Ce chantier a ete entierement construit et teste en local (wrangler dev).
+Aucun vrai compte Cloudflare n'a ete branche. Avant la mise en ligne reelle :
+
+1. Creer les vrais namespaces KV (KV_BINDING, CONTACT_MESSAGES) et
+   remplacer les identifiants "REPLACE_WITH_KV_ID" dans wrangler.jsonc
+2. Creer/confirmer le bucket R2 "casec-media" sur le vrai compte
+3. Definir un vrai mot de passe admin en production via
+   "wrangler secret put ADMIN_PASSWORD" (different de celui utilise en dev)
+4. Verifier/activer l'Email Routing Cloudflare pour le formulaire de
+   contact, et confirmer l'adresse de destination (actuellement une
+   adresse personnelle, a aligner avec contact@casec-acsac.org si besoin)
+5. Initialiser un depot git avec un .gitignore (node_modules, dist,
+   .wrangler, .dev.vars) — aucun des deux n'existe actuellement
+6. Mettre a jour la date de compatibilite Cloudflare (compatibility_date)
+   dans wrangler.jsonc, qui date de plusieurs mois
+
+Limites de conception (pas des bugs, mais a connaitre) :
+- Le jeton de connexion admin n'expire jamais tant que le mot de passe ne
+  change pas (pas de session serveur classique — choix assume pour eviter
+  toute base de donnees)
+- La publication ("Publier les modifications") ecrit les 6 modules en
+  parallele, pas dans une transaction unique : Cloudflare KV ne propose
+  pas de transactions multi-cles. En cas d'echec partiel (rare), il n'y a
+  pas d'annulation automatique des ecritures deja reussies.
+- Le formulaire newsletter de l'accueil est visuel uniquement, aucun
+  envoi n'est encore branche derriere
+- Le module Programmes est fonctionnel mais vide (aucun contenu publie
+  pour l'instant)
+- Les rapports (PDF) et les images de secours restent en chemins
+  statiques (public/documents/, public/images/) plutot que dans R2 pour
+  l'instant ; seule la Mediatheque (nouveaux uploads) passe reellement
+  par R2
+
+
+-------------------------------------------------------------------------------
+7. RECAPITULATIF DES MODULES MIGRES (chantier "Option B")
+-------------------------------------------------------------------------------
+
+1. Temoignages   -> src/data/temoignages.json, cle KV "temoignages"
+2. Actualites    -> src/data/actualites.json, cle KV "actualites"
+3. Rapports      -> src/data/rapports.json, cle KV "rapports"
+4. Galerie       -> src/data/galerie.json, cle KV "galerie"
+5. Programmes    -> src/data/programmes.json, cle KV "programmes"
+                    (renomme depuis "Domaines", cle KV incluse)
+6. Mediatheque   -> lecture/suppression reelle du bucket R2 (pas de cle KV,
+                    c'est un reflet direct du contenu du bucket)
+7. Activites     -> deja existant, une 2e section ajoutee sur l'accueil
+
+Chaque module a ete code fichier par fichier et teste individuellement
+(verification TypeScript, build, puis test reel via wrangler dev :
+affichage public + cycle complet ajout -> publication -> verification)
+avant de passer au module suivant.
+
+===============================================================================
+Fin du document.
+===============================================================================
