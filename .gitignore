@@ -31,5 +31,5 @@ dist-ssr
 *.sln
 *.sw?
 
-# Claude Code local settings (permissions locales à cette machine, pas partagées)
-.claude/settings.local.json
+# Claude Code local (session/permissions locales à cette machine, pas partagées)
+.claude/
